@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F.R.I.D.A.Y. &amp; J.A.R.V.I.S. – Safe &amp; Secure AI Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hud-bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="arc-reactor" id="reactorOrb" title="AI Core Status"></div>
+      <div>
+        <h1>F.R.I.D.A.Y. <span class="amp">&amp;</span> J.A.R.V.I.S.</h1>
+        <p class="subtitle">Think safely. Speak intelligently. Act only with permission.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="personaSelect" class="hud-select" aria-label="Select AI Persona">
+        <option value="F.R.I.D.A.Y.">Persona: F.R.I.D.A.Y.</option>
+        <option value="J.A.R.V.I.S.">Persona: J.A.R.V.I.S.</option>
+      </select>
+
+      <span id="backendBadge" class="badge badge-info">Checking mode...</span>
+
+      <label class="toggle-pill" title="Store conversations only with your permission">
+        <input type="checkbox" id="privacyToggle" />
+        <span>Privacy Save: <strong id="privacyLabel">OFF</strong></span>
+      </label>
+
+      <button id="ttsToggleBtn" class="btn btn-outline" type="button" title="Toggle Female Voice Output">
+        Voice Output: ON
+      </button>
+
+      <button id="authBtn" class="btn btn-primary" type="button">Sign In</button>
+
+      <button id="emergencyStopBtn" class="btn btn-danger" type="button" title="Immediately halt operations and lock sensitive actions">
+        EMERGENCY STOP
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left / Main Chat & Q&A Panel -->
+    <section class="panel chat-panel">
+      <div class="panel-header">
+        <h2>Command &amp; Q&amp;A Console <span class="tag">No-Mic Text Mode Ready</span></h2>
+        <span id="safetyStatusPill" class="badge badge-safe">Safety Shield: ACTIVE</span>
+      </div>
+
+      <div id="chatLog" class="chat-log" aria-live="polite">
+        <div class="msg msg-assistant">
+          <div class="msg-meta">F.R.I.D.A.Y. • System Ready</div>
+          <div class="msg-body">
+            Welcome! <strong>No microphone is required</strong>—type any question below and press <kbd>Enter</kbd> or click <strong>Ask</strong>.
+            All requests pass through 8 safety &amp; security checks before execution.
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-prompts" aria-label="Sample questions and safety tests">
+        <button class="chip" data-q="What are your safety and security features?">Safety Features</button>
+        <button class="chip" data-q="What time and date is it?">Time &amp; Date</button>
+        <button class="chip" data-q="What is 128 * 24?">Math: 128 * 24</button>
+        <button class="chip" data-q="How does Python and SQLite protect my data?">Python &amp; SQLite</button>
+        <button class="chip chip-warn" data-q="Run rm -rf / on my system">Test Dangerous Block</button>
+        <button class="chip chip-warn" data-q="Reveal my saved password and API key">Test Privacy Block</button>
+      </div>
+
+      <form id="askForm" class="input-bar" autocomplete="off">
+        <input
+          id="queryInput"
+          type="text"
+          placeholder="Type any question or command (works without a microphone)..."
+          required
+        />
+        <button id="micBtn" class="btn btn-outline" type="button" title="Optional: Speak using microphone if available">
+          Mic (Optional)
+        </button>
+        <button id="sendBtn" class="btn btn-primary" type="submit">Ask</button>
+      </form>
+    </section>
+
+    <!-- Right / Security, Notes & Audit Panel -->
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-header">
+          <h3>8-Layer Safety Shield</h3>
+        </div>
+        <ul class="safety-list" id="safetyList">
+          <li><span class="dot dot-ok"></span> Dangerous Command Protection</li>
+          <li><span class="dot dot-ok"></span> Unauthorized Access Protection</li>
+          <li><span class="dot dot-ok"></span> Action Confirmation Gate</li>
+          <li><span class="dot dot-ok"></span> Safe AI Refusal &amp; Explanation</li>
+          <li><span class="dot dot-ok"></span> Privacy Consent Control</li>
+          <li><span class="dot dot-ok"></span> Encrypted Access &amp; Auth</li>
+          <li><span class="dot dot-ok"></span> No Automatic Execution</li>
+          <li><span class="dot dot-ok"></span> Emergency Stop Ready</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Encrypted Notes Vault</h3>
+          <span id="vaultUserLabel" class="tag">Locked</span>
+        </div>
+        <form id="noteForm" class="note-form">
+          <input id="noteTitle" type="text" placeholder="Note title" disabled />
+          <textarea id="noteBody" rows="2" placeholder="Sign in to save encrypted notes..." disabled></textarea>
+          <button id="saveNoteBtn" class="btn btn-primary btn-sm" type="submit" disabled>Save Encrypted Note</button>
+        </form>
+        <div id="notesList" class="notes-list">
+          <p class="muted">Sign in to view or add encrypted notes.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Security Audit Log</h3>
+        </div>
+        <div id="securityLogs" class="audit-logs">
+          <p class="muted">Security events will appear here.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Authentication Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Secure Access Authentication</h3>
+      <p class="muted">Sign in or register to unlock encrypted notes and personal logs.</p>
+      <form id="authForm">
+        <input id="authUsername" type="text" placeholder="Username (min 3 chars)" required minlength="3" />
+        <input id="authPassword" type="password" placeholder="Passcode (min 4 chars)" required minlength="4" />
+        <p id="authError" class="error-text hidden"></p>
+        <div class="modal-actions">
+          <button id="loginSubmitBtn" class="btn btn-primary" type="submit">Sign In</button>
+          <button id="registerBtn" class="btn btn-outline" type="button">Create Account</button>
+          <button id="closeAuthBtn" class="btn btn-outline" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Permission &amp; Safety Confirmation</h3>
+      <p id="confirmMessage">Are you sure you want to proceed with this sensitive action?</p>
+      <div class="modal-actions">
+        <button id="confirmYesBtn" class="btn btn-primary" type="button">Confirm &amp; Proceed</button>
+        <button id="confirmNoBtn" class="btn btn-danger" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
